@@ -12,8 +12,12 @@
     "build": "node --experimental-strip-types scripts/build.ts",
     "package": "npm run build"
   },
-  "keywords": ["cli", "shipit", "yaml", "file-copy"],
-  "author": "",
+  "repository": {
+  "type": "git",
+  "url": "https://github.com/RezaNazem/ship-it.git"
+},
+"keywords": ["cli", "shipit", "yaml", "file-copy"],
+  "author": "Reza Nazem",
   "license": "MIT",
   "engines": {
     "node": ">=22.6.0"
