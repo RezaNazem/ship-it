@@ -128,6 +128,56 @@ When you run `shipit mms -e w53`:
 4. **Host files**: For each entry in `pattern.host`, uses `fast-glob` to find files under `path.source`, copies them to the selected environment's `hostDesc`
 5. Missing source folders are created automatically
 
+## Creating Executable App
+
+### Build the output
+
+```bash
+npm run build
+# or
+npm run package
+```
+
+This creates a `dist/` folder with:
+- `shipit.bat` — Windows launcher script
+- `install-path.bat` — Adds `dist/shipit-{version}/` to Windows USER PATH (no Administrator needed)
+- `install-path.ps1` — PowerShell version of install-path.bat
+- `src/` — TypeScript source files
+- `prepare/` — YAML config template
+- `README.md` — Dist folder documentation
+
+### Add shipit to Windows PATH
+
+Run (no Administrator needed — User PATH scope):
+
+**Command Prompt:**
+```cmd
+dist\shipit-1.0.0\install-path.bat
+```
+
+**PowerShell:**
+```powershell
+.\dist\shipit-1.0.0\install-path.ps1
+```
+
+Then **restart your terminal** (cmd.exe or PowerShell) for the PATH change to take effect.
+
+### Use shipit from anywhere
+
+After restart, run from any folder:
+```cmd
+shipit --help
+shipit shipit --help
+shipit mms -e w53
+```
+
+### Manual usage (without PATH)
+
+```cmd
+dist\shipit.bat --help
+dist\shipit.bat shipit --help
+```
+
 ## Available Scripts
 
 | Script | Description |
@@ -135,6 +185,8 @@ When you run `shipit mms -e w53`:
 | `npm start` | Run the CLI |
 | `npm run dev` | Run with auto-reload (watch mode) |
 | `npm run setup:config` | Create config folder and copy template |
+| `npm run build` | Build executable output to `dist/` folder |
+| `npm run package` | Same as `npm run build` |
 
 ## Requirements
 

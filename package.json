@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "node --experimental-strip-types --watch src/index.ts",
     "start": "node --experimental-strip-types src/index.ts",
-    "setup:config": "node --experimental-strip-types scripts/setup-config.ts"
+    "setup:config": "node --experimental-strip-types scripts/build-config.ts",
+    "build": "node --experimental-strip-types scripts/build.ts",
+    "package": "npm run build"
   },
   "keywords": ["cli", "shipit", "yaml", "file-copy"],
   "author": "",
