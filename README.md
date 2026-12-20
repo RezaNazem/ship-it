@@ -130,7 +130,7 @@ When you run `shipit mms -e w53`:
 
 ## Creating Executable App
 
-### Build the output
+### Build the output (for development)
 
 ```bash
 npm run build
@@ -139,6 +139,45 @@ npm run package
 ```
 
 This creates a `dist/` folder with:
+- `shipit.bat` — Windows launcher script
+- `install-path.bat` — Adds `dist/shipit-{version}/` to Windows USER PATH
+- `install-path.ps1` — PowerShell version
+- `src/` — TypeScript source files
+- `prepare/` — YAML config template
+
+### Publish as Global CLI (for production)
+
+To install shipit globally on any machine:
+
+```bash
+npm publish  # or share the package manually
+# Then on any machine:
+npm install -g shipit
+```
+
+After installation, shipit is available from any terminal:
+
+```bash
+shipit --help
+shipit --version
+shipit mms -e w53
+```
+
+Or, for local testing without publishing:
+
+1. Link the package globally: `npm link`
+2. Or copy the `bin/shipit.cjs` to a directory in your PATH
+
+### Local Testing (without npm publish)
+
+```bash
+# Create a global link (run from package root)
+npm link
+
+# Now shipit is available globally:
+shipit --help
+shipit mms -e w53
+```
 - `shipit.bat` — Windows launcher script
 - `install-path.bat` — Adds `dist/shipit-{version}/` to Windows USER PATH (no Administrator needed)
 - `install-path.ps1` — PowerShell version of install-path.bat
