@@ -1,0 +1,21 @@
+path:
+  source: {source}
+  uiDesc: {uiDesc}
+pattern:
+  ui:
+    - include: "**/*test*.exe"
+      exclude: ""
+    - include: "**/*test*.dll"
+      exclude: ""
+  host:
+    - include: "Report/*.mrt"
+      exclude: "Report/Rpt001.mrt"
+    - include: "pdb/*test*.pdb"
+      exclude: "pdb/test.dll"
+env:
+  - arg: w53
+    hostDesc: {hostDesc}
+    description: "windows service 4053"
+  - arg: i53
+    hostDesc: {hostDesc}
+    description: "IIS 4053"
