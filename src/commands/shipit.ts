@@ -1,10 +1,10 @@
 import { Command } from "commander";
 import { existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadConfig, listConfigNames } from "../config/index.js";
-import { FileCopier } from "../services/index.js";
-import { logger } from "../utils/logger.js";
-import type { CommandContext, ShipitConfig, EnvEntry } from "../types/index.js";
+import { loadConfig, listConfigNames } from "../config/index.ts";
+import { FileCopier } from "../services/index.ts";
+import { logger } from "../utils/logger.ts";
+import type { CommandContext, ShipitConfig, EnvEntry } from "../types/index.ts";
 
 export class ShipitCommand {
   private readonly configDir: string;

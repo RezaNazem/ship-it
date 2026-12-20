@@ -1,10 +1,14 @@
 import { copyFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import glob from "fast-glob";
-import type { PatternEntry, CopyResult, AppLogger } from "../types/index.js";
+import type { PatternEntry, CopyResult, AppLogger } from "../types/index.ts";
 
 export class FileCopier {
-  constructor(private readonly logger: AppLogger) {}
+  readonly logger: AppLogger;
+
+  constructor(logger: AppLogger) {
+    this.logger = logger;
+  }
 
   copyPattern(
     sourceRoot: string,

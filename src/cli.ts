@@ -1,8 +1,8 @@
 import { Command } from "commander";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { ShipitCommand } from "./commands/shipit.js";
-import { logger } from "./utils/logger.js";
+import { ShipitCommand } from "./commands/shipit.ts";
+import { logger } from "./utils/logger.ts";
 
 const APP_NAME = "shipit";
 const APP_VERSION = "1.0.0";

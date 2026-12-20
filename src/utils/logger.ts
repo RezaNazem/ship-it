@@ -1,4 +1,4 @@
-import type { AppLogger } from "../types/index.js";
+import type { AppLogger } from "../types/index.ts";
 
 const colors = {
   reset: "\x1b[0m",

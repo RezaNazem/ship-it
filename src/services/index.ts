@@ -1,1 +1,1 @@
-export { FileCopier } from "./file-copier.js";
+export { FileCopier } from "./file-copier.ts";

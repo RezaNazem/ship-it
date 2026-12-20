@@ -1,4 +1,4 @@
-import type { CommandContext } from "../types/index.js";
+import type { CommandContext } from "../types/index.ts";
 
 export abstract class BaseCommand {
   abstract readonly name: string;
