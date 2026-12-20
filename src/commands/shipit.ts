@@ -72,13 +72,9 @@ export class ShipitCommand {
         process.exit(1);
       }
     } else {
-      // If no environment specified, use the first one or show error
-      if (config.env.length === 0) {
-        logger.error(`No environments defined in "${configName}"`);
-        process.exit(1);
-      }
-      selectedEnv = config.env[0];
-      logger.warn(`No environment specified, using default: ${selectedEnv.arg} (${selectedEnv.description})`);
+      logger.error(`Environment is required for "${configName}". Use -e or --environment <arg>`);
+      logger.info(`Available environments: ${config.env.map((e) => e.arg).join(", ")}`);
+      process.exit(1);
     }
 
     const context: CommandContext = {
