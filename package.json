@@ -4,9 +4,7 @@
   "description": "CLI tool to copy files based on YAML configuration",
   "type": "module",
   "main": "src/index.ts",
-  "bin": {
-    "shipit": "src/index.ts"
-  },
+  "bin": "bin/shipit.cjs",
   "scripts": {
     "dev": "node --experimental-strip-types --watch src/index.ts",
     "start": "node --experimental-strip-types src/index.ts",
@@ -14,8 +12,12 @@
     "build": "node --experimental-strip-types scripts/build.ts",
     "package": "npm run build"
   },
-  "keywords": ["cli", "shipit", "yaml", "file-copy"],
-  "author": "",
+  "repository": {
+  "type": "git",
+  "url": "https://github.com/RezaNazem/ship-it.git"
+},
+"keywords": ["cli", "shipit", "yaml", "file-copy"],
+  "author": "Reza Nazem",
   "license": "MIT",
   "engines": {
     "node": ">=22.6.0"
