@@ -4,7 +4,7 @@
   "description": "CLI tool to copy files based on YAML configuration",
   "type": "module",
   "main": "src/index.ts",
-  "bin": "bin/shipit.js",
+  "bin": "bin/shipit.cjs",
   "scripts": {
     "dev": "node --experimental-strip-types --watch src/index.ts",
     "start": "node --experimental-strip-types src/index.ts",
