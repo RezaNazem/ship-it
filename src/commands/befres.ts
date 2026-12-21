@@ -17,7 +17,7 @@ export class BefresCommand {
     const befres = new Command("befres");
     befres.description("Copy files from source to destination based on YAML configuration");
 
-    shipit
+    befres
       .option("-v, --version", "Show version information")
       .option("-h, --help", "Show help information");
 
