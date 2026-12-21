@@ -6,7 +6,7 @@ import { FileCopier } from "../services/index.ts";
 import { logger } from "../utils/logger.ts";
 import type { CommandContext, ShipitConfig, EnvEntry } from "../types/index.ts";
 
-export class ShipitCommand {
+export class BefresCommand {
   private readonly configDir: string;
 
   constructor(configDir: string) {
@@ -14,8 +14,8 @@ export class ShipitCommand {
   }
 
   register(program: Command): void {
-    const shipit = new Command("shipit");
-    shipit.description("Copy files from source to destination based on YAML configuration");
+    const befres = new Command("befres");
+    befres.description("Copy files from source to destination based on YAML configuration");
 
     shipit
       .option("-v, --version", "Show version information")
@@ -25,8 +25,8 @@ export class ShipitCommand {
     const configNames = listConfigNames(this.configDir);
 
     for (const name of configNames) {
-      const subCommand = shipit.command(name);
-      subCommand.description(`Run shipit for ${name} configuration`);
+      const subCommand = befres.command(name);
+      subCommand.description(`Run befres for ${name} configuration`);
 
       // Load config to get dynamic env options
       let config: ShipitConfig | null = null;
@@ -42,11 +42,11 @@ export class ShipitCommand {
       subCommand
         .option("-e, --environment <arg>", `Select environment. Available: ${envArgs.join(", ")}`)
         .action(async (options: { environment?: string }) => {
-          await this.runShipit(name, options.environment, config);
+          await this.runBefres(name, options.environment, config);
         });
     }
 
-    program.addCommand(shipit);
+    program.addCommand(befres);
 
     // If no command is given, show help
     if (!process.argv.slice(2).length) {
@@ -55,7 +55,7 @@ export class ShipitCommand {
     }
   }
 
-  private async runShipit(configName: string, environmentArg: string | undefined, preloadedConfig: ShipitConfig | null): Promise<void> {
+  private async runBefres(configName: string, environmentArg: string | undefined, preloadedConfig: ShipitConfig | null): Promise<void> {
     const config = preloadedConfig ?? loadConfig(this.configDir, configName);
 
     if (!config) {
@@ -90,7 +90,7 @@ export class ShipitCommand {
     const uiDestination = this.resolvePath(config.path.uiDesc);
     const hostDestination = this.resolvePath(selectedEnv.hostDesc);
 
-    logger.info(`Running shipit for "${configName}" with environment "${selectedEnv.arg}"`);
+    logger.info(`Running befres for "${configName}" with environment "${selectedEnv.arg}"`);
     logger.info(`Source: ${sourceRoot}`);
     logger.info(`Environment: ${selectedEnv.arg} - ${selectedEnv.description}`);
 
@@ -129,14 +129,14 @@ export class ShipitCommand {
     const totalMatched = [...uiResults, ...hostResults].reduce((sum, r) => sum + r.matched.length, 0);
 
     logger.info("\n--- Summary ---");
-    logger.success(`Shipit completed: ${totalCopied}/${totalMatched} files copied`);
+    logger.success(`Befres completed: ${totalCopied}/${totalMatched} files copied`);
   }
 
   private resolvePath(pathWithPlaceholder: string): string {
     // Replace common placeholders if they exist
     return pathWithPlaceholder
-      .replace(/\{source\}/g, process.env.SHIPIT_SOURCE || "{source}")
-      .replace(/\{uiDesc\}/g, process.env.SHIPIT_UIDesc || "{uiDesc}")
-      .replace(/\{hostDesc\}/g, process.env.SHIPIT_HOSTDesc || "{hostDesc}");
+      .replace(/\{source\}/g, process.env.BEFRES_SOURCE || "{source}")
+      .replace(/\{uiDesc\}/g, process.env.BEFRES_UIDesc || "{uiDesc}")
+      .replace(/\{hostDesc\}/g, process.env.BEFRES_HOSTDesc || "{hostDesc}");
   }
 }
