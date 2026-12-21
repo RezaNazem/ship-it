@@ -14,18 +14,11 @@ export class BefresCommand {
   }
 
   register(program: Command): void {
-    const befres = new Command("befres");
-    befres.description("Copy files from source to destination based on YAML configuration");
-
-    befres
-      .option("-v, --version", "Show version information")
-      .option("-h, --help", "Show help information");
-
     // Dynamically add sub-commands from YAML config files
     const configNames = listConfigNames(this.configDir);
 
     for (const name of configNames) {
-      const subCommand = befres.command(name);
+      const subCommand = program.command(name);
       subCommand.description(`Run befres for ${name} configuration`);
 
       // Load config to get dynamic env options
@@ -46,7 +39,6 @@ export class BefresCommand {
         });
     }
 
-    program.addCommand(befres);
 
     // If no command is given, show help
     if (!process.argv.slice(2).length) {
