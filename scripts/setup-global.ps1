@@ -1,8 +1,8 @@
-# PowerShell script to set up shipit for global use
+# PowerShell script to set up befres for global use
 # This script creates the necessary symlinks and PATH entries
 
-$packageName = "shipit"
-$binFile = Join-Path $PSScriptRoot "bin" "shipit.js"
+$packageName = "befres"
+$binFile = Join-Path $PSScriptRoot "bin" "befres.cjs"
 $nodeExecutable = (Get-Command node).Path
 
 Write-Host "Setting up $packageName for global CLI access..." -ForegroundColor Cyan
@@ -37,8 +37,8 @@ $cmdContent = @"
 "%~dp0\node.exe" "%~dp0\%~f0.js" %*
 goto :eof
 "@:____(node Launch)
-"%node_exe%" "%~dp0\bin\shipit.js" %*
-"%~dp0\node.exe" "%~dp0\bin\shipit.js" %*
+"%node_exe%" "%~dp0\bin\befres.cjs" %*
+"%~dp0\node.exe" "%~dp0\bin\befres.cjs" %*
 "@
 
 # Alternative: just create a .ps1 launcher
@@ -46,5 +46,5 @@ $ps1Link = Join-Path $globalBinDir $packageName + ".ps1"
 Write-Host "Creating PowerShell link: $ps1Link" -ForegroundColor Cyan
 
 Write-Host "`nSetup complete!" -ForegroundColor Green
-Write-Host "You can now run: shipit --help" -ForegroundColor Cyan
+Write-Host "You can now run: befres --help" -ForegroundColor Cyan
 Write-Host "Restart your terminal for changes to take effect." -ForegroundColor Yellow

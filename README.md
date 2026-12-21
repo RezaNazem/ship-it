@@ -1,11 +1,11 @@
-# shipit CLI
+# befres CLI
 
 A TypeScript CLI tool that copies files from a source folder to destination folders based on YAML configuration files.
 
 ## Project Structure
 
 ```
-shipit/
+befres/
 ├── package.json          # Project config (commander, fast-glob, js-yaml)
 ├── tsconfig.json         # Strict TypeScript config
 ├── .gitignore            # Ignores node_modules, dist, config/*.yml
@@ -18,7 +18,7 @@ shipit/
 │   ├── cli.ts            # Commander setup + dynamic command registration
 │   ├── commands/
 │   │   ├── base.ts       # BaseCommand abstract class
-│   │   └── shipit.ts     # Main shipit command logic
+│   │   └── befres.ts     # Main befres command logic
 │   ├── config/
 │   │   ├── yaml-loader.ts  # Loads YAML configs from config/ folder
 │   │   └── index.ts
@@ -81,18 +81,18 @@ env:
 
 ```bash
 # Show help
-npm start -- --help
+befres --help
 # or
 node --experimental-strip-types src/index.ts --help
 
 # Show version
-npm start -- --version
+befres --version
 
 # Run for mms config with w53 environment
-npm start -- mms -e w53
+befres mms -e w53
 
 # Run for mms config with i53 environment
-npm start -- mms -e i53
+befres mms -e i53
 ```
 
 ## Dynamic Commands
@@ -101,8 +101,8 @@ Every `.yml` or `.yaml` file in the `config/` folder becomes a sub-command autom
 
 | Config file | Command | Available environments |
 |-------------|---------|----------------------|
-| `config/mms.yml` | `shipit mms` | `-e w53`, `-e i53` |
-| `config/sepanta.yaml` | `shipit sepanta` | `-e w53`, `-e i53` |
+| `config/mms.yml` | `befres mms` | `-e w53`, `-e i53` |
+| `config/sepanta.yaml` | `befres sepanta` | `-e w53`, `-e i53` |
 
 Each environment's `arg` value becomes an available `-e` option, dynamically read from the YAML.
 
@@ -120,7 +120,7 @@ Copy `prepare/template.yml` to `config/` with a new name (e.g., `mms.yml`) and r
 
 ## Copy Logic
 
-When you run `shipit mms -e w53`:
+When you run `befres mms -e w53`:
 
 1. Reads `config/mms.yml`
 2. Finds the `env` entry where `arg: w53` and gets its `hostDesc`
@@ -139,34 +139,34 @@ npm run package
 ```
 
 This creates a `dist/` folder with:
-- `shipit.bat` — Windows launcher script
-- `install-path.bat` — Adds `dist/shipit-{version}/` to Windows USER PATH
+- `befres.bat` — Windows launcher script
+- `install-path.bat` — Adds `dist/befres-{version}/` to Windows USER PATH
 - `install-path.ps1` — PowerShell version
 - `src/` — TypeScript source files
 - `prepare/` — YAML config template
 
 ### Publish as Global CLI (for production)
 
-To install shipit globally on any machine:
+To install befres globally on any machine:
 
 ```bash
 npm publish  # or share the package manually
 # Then on any machine:
-npm install -g shipit
+npm install -g befres
 ```
 
-After installation, shipit is available from any terminal:
+After installation, befres is available from any terminal:
 
 ```bash
-shipit --help
-shipit --version
-shipit mms -e w53
+befres --help
+befres --version
+befres mms -e w53
 ```
 
 Or, for local testing without publishing:
 
 1. Link the package globally: `npm link`
-2. Or copy the `bin/shipit.cjs` to a directory in your PATH
+2. Or copy the `bin/befres.cjs` to a directory in your PATH
 
 ### Local Testing (without npm publish)
 
@@ -174,47 +174,47 @@ Or, for local testing without publishing:
 # Create a global link (run from package root)
 npm link
 
-# Now shipit is available globally:
-shipit --help
-shipit mms -e w53
+# Now befres is available globally:
+befres --help
+befres mms -e w53
 ```
-- `shipit.bat` — Windows launcher script
-- `install-path.bat` — Adds `dist/shipit-{version}/` to Windows USER PATH (no Administrator needed)
+- `befres.bat` — Windows launcher script
+- `install-path.bat` — Adds `dist/befres-{version}/` to Windows USER PATH (no Administrator needed)
 - `install-path.ps1` — PowerShell version of install-path.bat
 - `src/` — TypeScript source files
 - `prepare/` — YAML config template
 - `README.md` — Dist folder documentation
 
-### Add shipit to Windows PATH
+### Add befres to Windows PATH
 
 Run (no Administrator needed — User PATH scope):
 
 **Command Prompt:**
 ```cmd
-dist\shipit-1.0.0\install-path.bat
+dist\befres-1.0.0\install-path.bat
 ```
 
 **PowerShell:**
 ```powershell
-.\dist\shipit-1.0.0\install-path.ps1
+.\dist\befres-1.0.0\install-path.ps1
 ```
 
 Then **restart your terminal** (cmd.exe or PowerShell) for the PATH change to take effect.
 
-### Use shipit from anywhere
+### Use befres from anywhere
 
 After restart, run from any folder:
 ```cmd
-shipit --help
-shipit shipit --help
-shipit mms -e w53
+befres --help
+befres befres --help
+befres mms -e w53
 ```
 
 ### Manual usage (without PATH)
 
 ```cmd
-dist\shipit.bat --help
-dist\shipit.bat shipit --help
+dist\befres.bat --help
+dist\befres.bat befres --help
 ```
 
 ## Available Scripts
@@ -236,7 +236,7 @@ dist\shipit.bat shipit --help
 
 ```
 config/
-├── mms.yml        → shipit mms -e w53
-├── sepanta.yaml   → shipit sepanta -e i53
-└── webapp.yml     → shipit webapp -e production
+├── mms.yml        → befres mms -e w53
+├── sepanta.yaml   → befres sepanta -e i53
+└── webapp.yml     → befres webapp -e production
 ```

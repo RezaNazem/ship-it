@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * shipit CLI - Global executable entry point
+ * befres CLI - Global executable entry point
  * 
- * Installed via: npm install -g shipit
- * Usage: shipit [command] [options]
- * Example: shipit --help, shipit shipit --help, shipit mms -e w53
+ * Installed via: npm install -g befres
+ * Usage: befres [command] [options]
+ * Example: befres --help, befres befres --help, befres mms -e w53
  */
 
 const { spawnSync } = require("node:child_process");

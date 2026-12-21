@@ -1,14 +1,14 @@
 {
-  "name": "shipit",
+  "name": "befres",
   "version": "1.0.0",
   "description": "CLI tool to copy files based on YAML configuration",
   "type": "module",
   "main": "src/index.ts",
-  "bin": "bin/shipit.cjs",
+  "bin": "bin/befres.cjs",
   "scripts": {
     "dev": "node --experimental-strip-types --watch src/index.ts",
     "start": "node --experimental-strip-types src/index.ts",
-    "setup:config": "node --experimental-strip-types scripts/build-config.ts",
+    "setup:config": "node --experimental-strip-types scripts/setup-config.ts",
     "build": "node --experimental-strip-types scripts/build.ts",
     "package": "npm run build"
   },
@@ -16,7 +16,7 @@
   "type": "git",
   "url": "https://github.com/RezaNazem/ship-it.git"
 },
-"keywords": ["cli", "shipit", "yaml", "file-copy"],
+"keywords": ["cli", "befres", "yaml", "file-copy"],
   "author": "Reza Nazem",
   "license": "MIT",
   "engines": {

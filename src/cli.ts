@@ -1,10 +1,10 @@
 import { Command } from "commander";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { ShipitCommand } from "./commands/shipit.ts";
+import { BefresCommand } from "./commands/befres.ts";
 import { logger } from "./utils/logger.ts";
 
-const APP_NAME = "shipit";
+const APP_NAME = "befres";
 const APP_VERSION = "1.0.0";
 
 // Config folder where user YAML files live
@@ -27,8 +27,8 @@ async function main(): Promise<void> {
     .description("CLI tool to copy files from source to destination based on YAML configuration")
     .version(APP_VERSION, "-v, --version", "Show version information");
 
-  const shipit = new ShipitCommand(CONFIG_DIR);
-  shipit.register(program);
+  const befres = new BefresCommand(CONFIG_DIR);
+  befres.register(program);
 
   program.parseAsync().catch((err: unknown) => {
     logger.error("An unexpected error occurred:", err);

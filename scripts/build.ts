@@ -7,7 +7,7 @@ const DIST = join(ROOT, "dist");
 // Read version from package.json
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf-8"));
 const APP_VERSION = pkg.version ?? "1.0.0";
-const VERSIONED_DIR = join(DIST, `shipit-${APP_VERSION}`);
+const VERSIONED_DIR = join(DIST, `befres-${APP_VERSION}`);
 
 function copyDirRecursive(src: string, dest: string): void {
   if (!existsSync(dest)) {
@@ -67,13 +67,13 @@ function main(): void {
   // Create shipit.bat launcher inside versioned dir
   const shipitBat =
     `@echo off\n` +
-    `rem shipit CLI launcher v${APP_VERSION}\n` +
-    `rem Usage: shipit [command] [options]\n` +
+    `rem befres CLI launcher v${APP_VERSION}\n` +
+    `rem Usage: befres [command] [options]\n` +
     `setlocal\n` +
     `set SCRIPT_DIR=%~dp0\n` +
     `node --experimental-strip-types "%SCRIPT_DIR%src\\\\index.ts" %*\n`;
 
-  writeFile(join(VERSIONED_DIR, "shipit.bat"), shipitBat);
+  writeFile(join(VERSIONED_DIR, "befres.bat"), shipitBat);
   console.log(`Created ${join(VERSIONED_DIR, "shipit.bat")}`);
 
   // Create install-path.bat (adds versioned dir to Windows PATH)
@@ -86,13 +86,13 @@ function main(): void {
     `setx PATH "%PATH%;%DIST_DIR%"\n` +
     `if %ERRORLEVEL% equ 0 (\n` +
     `    echo.\n` +
-    `    echo SUCCESS: shipit v${APP_VERSION} has been added to your Windows USER PATH.\n` +
+    `    echo SUCCESS: befres v${APP_VERSION} has been added to your Windows USER PATH.\n` +
     `    echo.\n` +
     `    echo IMPORTANT: Please restart your command prompt (cmd.exe or PowerShell)\n` +
     `    echo for the PATH change to take effect.\n` +
     `    echo.\n` +
-    `    echo After restart, you can run: shipit --help\n` +
-    `    echo              shipit shipit --help\n` +
+    `    echo After restart, you can run: befres --help\n` +
+    `    echo              befres befres --help\n` +
     `) else (\n` +
     `    echo ERROR: Failed to update PATH.\n` +
     `)\n` +
@@ -122,13 +122,13 @@ function main(): void {
   console.log(`Created ${join(VERSIONED_DIR, "install-path.ps1")}`);
 
   // Create README for dist
-  const relPath = `dist\\\\shipit-${APP_VERSION}`;
+  const relPath = `dist\\\\befres-${APP_VERSION}`;
   const distReadme =
-    `# shipit - Installed CLI v${APP_VERSION}\n` +
+    `# befres - Installed CLI v${APP_VERSION}\n` +
     `\n` +
     `## Quick Start\n` +
     `\n` +
-    `### 1. Add shipit to Windows PATH\n` +
+    `### 1. Add befres to Windows PATH\n` +
     `\n` +
     `Run one of the following as Administrator:\n` +
     `\n` +
@@ -142,15 +142,15 @@ function main(): void {
     `\n` +
     `Close and reopen your command prompt or PowerShell.\n` +
     `\n` +
-    `### 3. Use shipit\n` +
+    `### 3. Use befres\n` +
     `\n` +
-    `> shipit --help\n` +
-    `> shipit shipit --help\n` +
-    `> shipit mms -e w53\n` +
+    `> befres --help\n` +
+    `> befres befres --help\n` +
+    `> befres mms -e w53\n` +
     `\n` +
     `## Files\n` +
     `\n` +
-    `- shipit.bat      - Launcher script (run this directly or add to PATH)\n` +
+    `- befres.bat      - Launcher script (run this directly or add to PATH)\n` +
     `- install-path.bat - Adds this folder to Windows PATH (Machine level)\n` +
     `- install-path.ps1 - PowerShell version of install-path.bat\n` +
     `- src/            - TypeScript source files\n` +
@@ -158,12 +158,12 @@ function main(): void {
     `\n` +
     `## Manual Usage (without PATH)\n` +
     `\n` +
-    `> ${relPath}\\\\shipit.bat --help\n` +
-    `> ${relPath}\\\\shipit.bat shipit --help\n` +
+    `> ${relPath}\\\\befres.bat --help\n` +
+    `> ${relPath}\\\\befres.bat befres --help\n` +
     `\n` +
     `## Copy to New Environment\n` +
     `\n` +
-    `Copy the entire shipit-${APP_VERSION} folder to another machine,\n` +
+    `Copy the entire befres-${APP_VERSION} folder to another machine,\n` +
     `run install-path.bat as Administrator, and restart your terminal.\n`;
 
   writeFile(join(VERSIONED_DIR, "README.md"), distReadme);
